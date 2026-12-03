@@ -1,0 +1,44 @@
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:taks_management_app/app/utils/widget/header.dart';
+import 'package:taks_management_app/app/utils/widget/sidebar.dart';
+import '../controllers/homescreen_controller.dart';
+
+class HomescreenView extends GetView<HomescreenController> {
+  const HomescreenView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.blue[100],
+      body: Row(
+        children: [
+          Expanded(flex: 2, child: sidebar()),
+
+          // CONTENT
+          Expanded(
+            flex: 15,
+            child: Container(
+              child: Column(
+                children: [
+                  header(),
+                  Expanded(
+                    child: Container(
+                      padding: EdgeInsets.all(30),
+                      margin: EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
