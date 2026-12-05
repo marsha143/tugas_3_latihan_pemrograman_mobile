@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ionicons/ionicons.dart';
 import 'package:taks_management_app/app/routes/app_pages.dart';
+import 'package:taks_management_app/app/utils/style/AppColor.dart';
 
 class header extends StatelessWidget {
   const header({
@@ -12,69 +13,113 @@ class header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: Get.height * 0.2,
+      height: context.isPhone ? 80 : 110,
       child: Padding(
-        padding: const EdgeInsets.only(
-          left: 40,
-          right: 40,
-          top: 20,
-          bottom: 25,
+        padding: EdgeInsets.symmetric(
+          horizontal: context.isPhone ? 12 : 30,
+          vertical: 20,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text(
-                  "Taks management",
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.grey,
-                  ),
-                ),
-                Text(
-                  "Welcome to Taks management app",
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.normal,
-                    color: Colors.grey,
-                  ),
-                ),
-              ],
-            ),
-            Spacer(flex: 1),
+            // TITLE
             Expanded(
-              child: TextField(
-                decoration: InputDecoration(
-                  filled: true,
-                  fillColor: Colors.white,
-                  contentPadding: EdgeInsets.only(
-                    left: 40,
-                    right: 10,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Tasks Management",
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: context.isPhone ? 16 : 22,
+                      fontWeight: FontWeight.bold,
+                      color: AppColor.primaryText,
+                    ),
                   ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(30),
-                    borderSide: BorderSide(color: Colors.white),
+
+                  if (!context.isPhone) ...[
+                    SizedBox(height: 5),
+                    Text(
+                      "Welcome back! Manage your tasks today.",
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColor.secondaryText,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+
+            if (!context.isPhone) ...[
+              Spacer(),
+
+              // SEARCH BAR
+              Expanded(
+                child: SizedBox(
+                  height: 45,
+                  child: TextField(
+                    decoration: InputDecoration(
+                      filled: true,
+                      fillColor: AppColor.surface,
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 15,
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(
+                          color: AppColor.border,
+                        ),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide(
+                          color: AppColor.primary,
+                        ),
+                      ),
+                      prefixIcon: Icon(
+                        Icons.search,
+                        color: AppColor.secondaryText,
+                      ),
+                      hintText: 'Search tasks...',
+                      hintStyle: TextStyle(
+                        color: AppColor.secondaryText,
+                        fontSize: 13,
+                      ),
+                    ),
                   ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(30),
-                    borderSide: BorderSide(color: Colors.blue),
-                  ),
-                  prefixIcon: Icon(
-                    Icons.search,
-                    color: Colors.grey,
-                  ),
-                  hintText: 'Search',
-                  hintStyle: TextStyle(color: Colors.grey),
+                ),
+              ),
+
+              SizedBox(width: 20),
+            ],
+
+            // NOTIFICATION
+            Container(
+              height: 42,
+              width: 42,
+              decoration: BoxDecoration(
+                color: AppColor.surface,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: AppColor.border,
+                ),
+              ),
+              child: IconButton(
+                onPressed: () {},
+                icon: Icon(
+                  Ionicons.notificationsOutline,
+                  color: AppColor.secondaryText,
+                  size: 20,
                 ),
               ),
             ),
-            SizedBox(width: 20),
-            Icon(Ionicons.notifications, color: Colors.grey),
-            SizedBox(width: 20),
 
+            SizedBox(width: context.isPhone ? 5 : 15),
+
+            // SIGN OUT
             GestureDetector(
               onTap: () {
                 Get.defaultDialog(
@@ -87,22 +132,45 @@ class header extends StatelessWidget {
                     child: const Text("Cancel"),
                   ),
                   confirm: ElevatedButton(
-                    onPressed: () => Get.offAllNamed(Routes.LOGIN),
+                    onPressed: () =>
+                        Get.offAllNamed(Routes.LOGIN),
                     child: const Text("Sign Out"),
                   ),
                 );
               },
-              child: Row(
-                children: [
-                  Text(
-                    "Sign out",
-                    style: TextStyle(color: Colors.grey),
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: context.isPhone ? 9 : 12,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColor.surface,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: AppColor.border,
                   ),
-                  Icon(
-                    Ionicons.logOutOutline,
-                    color: Colors.grey,
-                  ),
-                ],
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Ionicons.logOutOutline,
+                      color: AppColor.secondaryText,
+                      size: 20,
+                    ),
+
+                    if (!context.isPhone) ...[
+                      SizedBox(width: 7),
+                      Text(
+                        "Sign Out",
+                        style: TextStyle(
+                          color: AppColor.primaryText,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
               ),
             ),
           ],
